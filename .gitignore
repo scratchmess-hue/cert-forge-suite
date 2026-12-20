@@ -1,0 +1,16 @@
+# Build artifacts & caches
+*/app/build/
+*/.gradle/
+.deps/
+.deps_dex_cache/
+dist/
+harvester/output/
+harvester/__pycache__/
+**/__pycache__/
+*.pyc
+
+# Local keystores & secrets
+*.keystore
+*.jks
+.env
+local.properties

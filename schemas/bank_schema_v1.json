@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://certforge.local/schemas/bank_schema_v1.json",
+  "title": "CertForge Offline Question & Flashcard Bank Schema v1",
+  "description": "Shared offline import/export contract accepted by Core5GForge, CismCommand, AgenticArchitectLab, and CcnpNexus via Android SAF.",
+  "type": "object",
+  "required": ["schema_version", "exam_code"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "exam_code": {
+      "type": "string",
+      "description": "Target exam code (e.g., H35-651, CISM-2026, GCP-PAA-2026, CCNP-2026)"
+    },
+    "pack_name": {
+      "type": "string"
+    },
+    "author": {
+      "type": "string"
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "domain_id", "stem", "options", "correct_indices", "explanation_right"],
+        "properties": {
+          "id": { "type": "string" },
+          "domain_id": { "type": "string" },
+          "track": { "type": "string" },
+          "paper_code": { "type": "string" },
+          "item_type": {
+            "type": "string",
+            "enum": ["MCQ", "MULTI_SELECT", "TRUE_FALSE", "DRAG_DROP", "HOTSPOT", "LABLET"],
+            "default": "MCQ"
+          },
+          "stem": { "type": "string", "minLength": 10 },
+          "options": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 2
+          },
+          "correct_indices": {
+            "type": "array",
+            "items": { "type": "integer", "minimum": 0 },
+            "minItems": 1
+          },
+          "explanation_right": { "type": "string" },
+          "distractor_analysis": {
+            "type": "object",
+            "additionalProperties": { "type": "string" }
+          },
+          "official_citation": { "type": "string" },
+          "community_trap_warning": { "type": "string" },
+          "community_key_corrected": { "type": "boolean", "default": false },
+          "provenance": {
+            "type": "string",
+            "enum": ["PUBLIC_WEB_VERIFIED", "OFFICIAL_SAMPLE", "BLUEPRINT_SCENARIO", "USER_IMPORTED"],
+            "default": "USER_IMPORTED"
+          },
+          "difficulty": { "type": "integer", "minimum": 1, "maximum": 5, "default": 3 },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "flashcards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "domain_id", "deck_name", "front", "back"],
+        "properties": {
+          "id": { "type": "string" },
+          "domain_id": { "type": "string" },
+          "deck_name": { "type": "string" },
+          "card_type": {
+            "type": "string",
+            "enum": ["DEFINITION", "CLOZE", "SYNTAX", "ACRONYM", "PROTOCOL_PORT", "TRIGGER_WORD", "SYMPTOM_CAUSE"],
+            "default": "DEFINITION"
+          },
+          "front": { "type": "string" },
+          "back": { "type": "string" },
+          "hint": { "type": "string" },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.AgenticArchitectLab" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#FF0B1E3D</item>
+        <item name="android:navigationBarColor">#FF09152B</item>
+    </style>
+</resources>

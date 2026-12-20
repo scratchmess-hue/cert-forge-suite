@@ -1,0 +1,9 @@
+#!/data/user/0/com.vscodroid/files/usr/bin/bash
+set -eu
+APP_ROOT="$(cd "$(dirname "$0")" && pwd)"
+SUITE_ROOT="$(cd "$APP_ROOT/.." && pwd)"
+PY_BIN="/data/user/0/com.vscodroid/files/projects/.venv/bin/python"
+if [ ! -x "$PY_BIN" ]; then
+    PY_BIN="$(command -v python3)"
+fi
+exec "$PY_BIN" "$SUITE_ROOT/tools/certforge_android_build.py" "$APP_ROOT" "$@"
